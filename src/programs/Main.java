@@ -1,3 +1,5 @@
+package programs;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
@@ -121,7 +123,7 @@ public class Main {
     }
 
     // Recursion: hours for the shift at index, plus the hours for all the shifts after it
-    private static double totalHours(ArrayList<Shift> shifts, int index) {
+    public static double totalHours(ArrayList<Shift> shifts, int index) {
         // Base case: we went past the last shift
         if (index >= shifts.size()) {
             return 0;

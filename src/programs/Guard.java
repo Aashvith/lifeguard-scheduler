@@ -1,3 +1,5 @@
+package programs;
+
 // A regular lifeguard. This is the superclass for the other guard types.
 public class Guard implements Schedulable {
 

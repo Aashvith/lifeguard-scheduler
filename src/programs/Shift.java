@@ -1,3 +1,5 @@
+package programs;
+
 import java.util.ArrayList;
 
 // One shift at the pool and the guards assigned to it.

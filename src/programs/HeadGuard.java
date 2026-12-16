@@ -1,3 +1,5 @@
+package programs;
+
 // A head guard is a Guard who also gets a bonus each shift.
 public class HeadGuard extends Guard {
 

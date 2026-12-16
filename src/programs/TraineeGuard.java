@@ -1,3 +1,5 @@
+package programs;
+
 // A trainee is a Guard who still has training hours to finish.
 public class TraineeGuard extends Guard {
 
