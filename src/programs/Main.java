@@ -178,8 +178,9 @@ public class Main {
     private static void load() {
         try {
             Scanner file = new Scanner(new File(FILE_NAME));
-            guards.clear();
-            shifts.clear();
+            // Build new lists, keep old ones
+            ArrayList<Guard> newGuards = new ArrayList<Guard>();
+            ArrayList<Shift> newShifts = new ArrayList<Shift>();
 
             while (file.hasNextLine()) {
                 String[] parts = file.nextLine().split("\\|");
@@ -187,18 +188,23 @@ public class Main {
                 if (parts[0].equals("S")) {
                     Shift shift = new Shift(parts[1], parts[2]);
                     for (int i = 3; i < parts.length; i++) {
-                        shift.addGuard(guards.get(Integer.parseInt(parts[i])));
+                        shift.addGuard(newGuards.get(Integer.parseInt(parts[i])));
                     }
-                    shifts.add(shift);
+                    newShifts.add(shift);
                 } else {
-                    guards.add(makeGuard(parts));
+                    newGuards.add(makeGuard(parts));
                 }
             }
 
             file.close();
+            guards = newGuards;
+            shifts = newShifts;
             System.out.println("Loaded guards: " + guards.size() + ", shifts: " + shifts.size());
         } catch (FileNotFoundException e) {
             System.out.println("There is no saved file yet.");
+        } catch (RuntimeException e) {
+            // A bad number or missing part
+            System.out.println("The saved file is damaged. Nothing was loaded.");
         }
     }
 
