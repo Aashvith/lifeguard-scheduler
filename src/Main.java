@@ -22,9 +22,10 @@ public class Main {
             System.out.println("2. Create shift");
             System.out.println("3. Assign guard to shift");
             System.out.println("4. View schedule");
-            System.out.println("5. Save");
-            System.out.println("6. Load");
-            System.out.println("7. Quit");
+            System.out.println("5. Total hours");
+            System.out.println("6. Save");
+            System.out.println("7. Load");
+            System.out.println("8. Quit");
             String choice = readText("Choose: ");
 
             if (choice.equals("1")) {
@@ -36,13 +37,15 @@ public class Main {
             } else if (choice.equals("4")) {
                 viewSchedule();
             } else if (choice.equals("5")) {
-                save();
+                System.out.println("Total hours: " + totalHours(shifts, 0));
             } else if (choice.equals("6")) {
-                load();
+                save();
             } else if (choice.equals("7")) {
+                load();
+            } else if (choice.equals("8")) {
                 running = false;
             } else {
-                System.out.println("Please enter a number from 1 to 7.");
+                System.out.println("Please enter a number from 1 to 8.");
             }
         }
 
@@ -115,6 +118,21 @@ public class Main {
         for (Shift shift : shifts) {
             System.out.println(shift);
         }
+    }
+
+    // Recursion: hours for the shift at index, plus the hours for all the shifts after it
+    private static double totalHours(ArrayList<Shift> shifts, int index) {
+        // Base case: we went past the last shift
+        if (index >= shifts.size()) {
+            return 0;
+        }
+
+        double shiftHours = 0;
+        for (Guard guard : shifts.get(index).getGuards()) {
+            shiftHours = shiftHours + guard.getHours();
+        }
+
+        return shiftHours + totalHours(shifts, index + 1);
     }
 
     // Each line of the file is one guard or one shift, with | between the parts.
