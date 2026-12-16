@@ -196,7 +196,7 @@ public class Main {
             }
 
             file.close();
-            System.out.println("Loaded " + guards.size() + " guards and " + shifts.size() + " shifts.");
+            System.out.println("Loaded guards: " + guards.size() + ", shifts: " + shifts.size());
         } catch (FileNotFoundException e) {
             System.out.println("There is no saved file yet.");
         }
