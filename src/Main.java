@@ -1,8 +1,13 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 // The text menu that runs the scheduler.
 public class Main {
+
+    private static final String FILE_NAME = "schedule.txt";
 
     private static Scanner input = new Scanner(System.in);
     private static ArrayList<Guard> guards = new ArrayList<Guard>();
@@ -17,7 +22,9 @@ public class Main {
             System.out.println("2. Create shift");
             System.out.println("3. Assign guard to shift");
             System.out.println("4. View schedule");
-            System.out.println("5. Quit");
+            System.out.println("5. Save");
+            System.out.println("6. Load");
+            System.out.println("7. Quit");
             String choice = readText("Choose: ");
 
             if (choice.equals("1")) {
@@ -29,9 +36,13 @@ public class Main {
             } else if (choice.equals("4")) {
                 viewSchedule();
             } else if (choice.equals("5")) {
+                save();
+            } else if (choice.equals("6")) {
+                load();
+            } else if (choice.equals("7")) {
                 running = false;
             } else {
-                System.out.println("Please enter a number from 1 to 5.");
+                System.out.println("Please enter a number from 1 to 7.");
             }
         }
 
@@ -45,7 +56,7 @@ public class Main {
             return;
         }
 
-        String name = readText("Name: ");
+        String name = readRequired("Name: ");
         double rate = readNumber("Hourly rate: ");
         double hours = readNumber("Hours per shift: ");
 
@@ -62,8 +73,8 @@ public class Main {
     }
 
     private static void createShift() {
-        String day = readText("Day: ");
-        String startTime = readText("Start time: ");
+        String day = readRequired("Day: ");
+        String startTime = readRequired("Start time: ");
         shifts.add(new Shift(day, startTime));
         System.out.println("Shift created.");
     }
@@ -106,11 +117,97 @@ public class Main {
         }
     }
 
+    // Each line of the file is one guard or one shift, with | between the parts.
+    // A shift line ends with the positions of its guards in the guard list.
+    private static void save() {
+        try {
+            PrintWriter out = new PrintWriter(new File(FILE_NAME));
+
+            for (Guard guard : guards) {
+                String line = guard.getName() + "|" + guard.getHourlyRate() + "|" + guard.getHours();
+                if (guard instanceof HeadGuard) {
+                    out.println("H|" + line + "|" + ((HeadGuard) guard).getBonus());
+                } else if (guard instanceof TraineeGuard) {
+                    out.println("T|" + line + "|" + ((TraineeGuard) guard).getTrainingHoursLeft());
+                } else {
+                    out.println("G|" + line);
+                }
+            }
+
+            for (Shift shift : shifts) {
+                String line = "S|" + shift.getDay() + "|" + shift.getStartTime();
+                for (Guard guard : shift.getGuards()) {
+                    line = line + "|" + guards.indexOf(guard);
+                }
+                out.println(line);
+            }
+
+            out.close();
+            System.out.println("Saved to " + FILE_NAME + ".");
+        } catch (FileNotFoundException e) {
+            System.out.println("Could not save the file.");
+        }
+    }
+
+    // Replaces what is in memory with what is in the file
+    private static void load() {
+        try {
+            Scanner file = new Scanner(new File(FILE_NAME));
+            guards.clear();
+            shifts.clear();
+
+            while (file.hasNextLine()) {
+                String[] parts = file.nextLine().split("\\|");
+
+                if (parts[0].equals("S")) {
+                    Shift shift = new Shift(parts[1], parts[2]);
+                    for (int i = 3; i < parts.length; i++) {
+                        shift.addGuard(guards.get(Integer.parseInt(parts[i])));
+                    }
+                    shifts.add(shift);
+                } else {
+                    guards.add(makeGuard(parts));
+                }
+            }
+
+            file.close();
+            System.out.println("Loaded " + guards.size() + " guards and " + shifts.size() + " shifts.");
+        } catch (FileNotFoundException e) {
+            System.out.println("There is no saved file yet.");
+        }
+    }
+
+    // Turns the parts of one saved line back into the right kind of guard
+    private static Guard makeGuard(String[] parts) {
+        String name = parts[1];
+        double rate = Double.parseDouble(parts[2]);
+        double hours = Double.parseDouble(parts[3]);
+
+        if (parts[0].equals("H")) {
+            return new HeadGuard(name, rate, hours, Double.parseDouble(parts[4]));
+        } else if (parts[0].equals("T")) {
+            return new TraineeGuard(name, rate, hours, Double.parseDouble(parts[4]));
+        } else {
+            return new Guard(name, rate, hours);
+        }
+    }
+
     // Helper methods for reading what the user types
 
     private static String readText(String prompt) {
         System.out.print(prompt);
         return input.nextLine().trim();
+    }
+
+    // Keeps asking until the answer is not blank and has no | (the file uses it)
+    private static String readRequired(String prompt) {
+        while (true) {
+            String text = readText(prompt);
+            if (!text.isEmpty() && !text.contains("|")) {
+                return text;
+            }
+            System.out.println("Please type something without the | symbol.");
+        }
     }
 
     // Keeps asking until the user types a number that is 0 or more
