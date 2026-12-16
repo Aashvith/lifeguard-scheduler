@@ -15,6 +15,7 @@ public class Main {
     private static ArrayList<Guard> guards = new ArrayList<Guard>();
     private static ArrayList<Shift> shifts = new ArrayList<Shift>();
 
+    // Shows the menu until quit
     public static void main(String[] args) {
         boolean running = true;
 
@@ -54,6 +55,7 @@ public class Main {
         System.out.println("Goodbye!");
     }
 
+    // Asks for details, adds guard
     private static void addGuard() {
         String type = readText("Type (1 = Guard, 2 = Head Guard, 3 = Trainee): ");
         if (!type.equals("1") && !type.equals("2") && !type.equals("3")) {
@@ -77,6 +79,7 @@ public class Main {
         System.out.println("Added " + name + ".");
     }
 
+    // Makes a new empty shift
     private static void createShift() {
         String day = readRequired("Day: ");
         String startTime = readRequired("Start time: ");
@@ -84,6 +87,7 @@ public class Main {
         System.out.println("Shift created.");
     }
 
+    // Puts a guard on a shift
     private static void assignGuard() {
         if (guards.isEmpty() || shifts.isEmpty()) {
             System.out.println("Add at least one guard and one shift first.");
@@ -112,6 +116,7 @@ public class Main {
         }
     }
 
+    // Prints every shift and guards
     private static void viewSchedule() {
         if (shifts.isEmpty()) {
             System.out.println("No shifts yet.");
@@ -214,6 +219,7 @@ public class Main {
 
     // Helper methods for reading what the user types
 
+    // Asks a question, returns answer
     private static String readText(String prompt) {
         System.out.print(prompt);
         return input.nextLine().trim();
