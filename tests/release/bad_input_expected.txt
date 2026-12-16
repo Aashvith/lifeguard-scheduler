@@ -1,6 +1,0 @@
-Please enter a number from 1 to 8.
-Please enter a number from 1 to 8.
-That is not a guard type.
-Hourly rate: Please enter a number, 0 or more.
-Hourly rate: Please enter a number, 0 or more.
-Added Sam.
