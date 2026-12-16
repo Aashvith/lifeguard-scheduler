@@ -83,6 +83,13 @@ public class Main {
     private static void createShift() {
         String day = readRequired("Day: ");
         String startTime = readRequired("Start time: ");
+        for (Shift shift : shifts) {
+            if (shift.getDay().equalsIgnoreCase(day) && shift.getStartTime().equalsIgnoreCase(startTime)) {
+                System.out.println("That shift already exists.");
+                return;
+            }
+        }
+
         shifts.add(new Shift(day, startTime));
         System.out.println("Shift created.");
     }
