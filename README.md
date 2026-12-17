@@ -47,7 +47,13 @@ Text that should be a number is asked for again, and so are blank names, days an
 
 ## Challenges and what I learned
 
-TODO: write this section.
+- **File input and output:** I had to look up how to use file I/O. I learned that each guard and
+  shift can be saved as one line of text and split apart again when loading.
+- **The menu:** I struggled with the menu, especially understanding the helper methods. I learned
+  that methods like `readNumber` and `readChoice` let the same input check be reused.
+- **GitHub:** My first push was rejected because my commit used my private email. I fixed it by
+  using the private noreply address from GitHub.
+- **Eclipse:** My Eclipse did not have the Git plug-in, so I pushed from PowerShell instead.
 
 ## More documents
 
