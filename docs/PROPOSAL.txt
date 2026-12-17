@@ -1,4 +1,4 @@
-# Final Project: Lifeguard Shift Scheduler
+Final Project: Lifeguard Shift Scheduler
 
 For my final project, I will build a lifeguard shift scheduler in Java for a community pool. The user
 can add guards, create shifts, assign guards to shifts, and check whether each shift has enough

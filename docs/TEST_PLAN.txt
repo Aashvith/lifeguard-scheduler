@@ -1,0 +1,49 @@
+Test Plan
+
+The tests are JUnit 4 tests in src/tests/.
+
+
+Public tests (PublicTests.java)
+
+pub1Guard
+Input: Guard Sam, $15/hr, 6 hours
+Expected: Sam (Guard), $15.0/hr, 6.0 hrs per shift, pay 90.0
+Actual: As expected (pass)
+
+pub2HeadGuardPay
+Input: Head guard, $18/hr, 5 hours, $10 bonus
+Expected: Pay 100.0
+Actual: As expected (pass)
+
+pub3StaffedShift
+Input: Shift with a head guard and a guard
+Expected: Staffed: true
+Actual: As expected (pass)
+
+pub4TotalHours
+Input: Two guards for 5 hours, then one guard for 4 hours
+Expected: Total: 14.0
+Actual: As expected (pass)
+
+
+Release tests (ReleaseTests.java)
+
+rel1HeadGuardAlone
+Input: Shift with only one head guard
+Expected: Staffed: false
+Actual: As expected (pass)
+
+rel2OnlyTrainees
+Input: Shift with two trainees
+Expected: Staffed: false
+Actual: As expected (pass)
+
+rel3DoneTraining
+Input: Trainees with 0 and 10 hours left
+Expected: true false
+Actual: As expected (pass)
+
+rel4EmptySchedule
+Input: No shifts
+Expected: Total: 0.0
+Actual: As expected (pass)
