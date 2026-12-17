@@ -1,6 +1,6 @@
 Lifeguard Shift Scheduler
 
-A Java program for planning lifeguard shifts at a community pool. You add guards, create
+This is a program for planning lifeguard shifts at a pool. You can add guards, create
 shifts, assign guards to them, and see which shifts do not have enough staff.
 
 A shift is staffed properly when it has at least 2 guards and at least 1 of them is a head guard.
@@ -39,7 +39,7 @@ The menu options are:
 7. Load the schedule, with a message if the file is missing or damaged
 8. Quit
 
-Text that should be a number is asked for again, and so are blank names, days and times.
+Whenever you input wrong stuff it keeps on asking until typed properly
 
 Challenges and what I learned
 
@@ -47,11 +47,18 @@ Challenges and what I learned
   shift can be saved as one line of text and split apart again when loading.
 - The menu: I struggled with the menu, especially understanding the helper methods. I learned
   that methods like readNumber and readChoice let the same input check be reused.
-- GitHub: My first push was rejected because my commit used my private email. I fixed it by
+- GitHub: I struggled with setting up the git on my laptop and learned more about the committing and pushing.
+ I also had my first push  rejected because my commit used my private email. I fixed it by
   using the private noreply address from GitHub.
 - Eclipse: My Eclipse did not have the Git plug-in, so I pushed from PowerShell instead.
 
-More documents
+
+AI
+- I used ai for help with the menu I struggled with the read methods so I asked it how I could it write them properly 
+so I didn't have to rewrite them
+- I also used ai for making the tests Junit.  
+
+other docs
 
 - Proposal: docs/PROPOSAL.txt
 - Test plan: docs/TEST_PLAN.txt
